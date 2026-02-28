@@ -1,0 +1,117 @@
+{
+  "name": "AI_Tester_Bug Report Generator from Error Logs",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -512,
+        -144
+      ],
+      "id": "6a936f27-5838-4280-adff-2fcfb6cdf3d7",
+      "name": "When chat message received",
+      "webhookId": "7e69c889-d497-45e4-869b-874732253581"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -288,
+        -144
+      ],
+      "id": "474c7572-93cb-4534-9081-3c62b4a96921",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        96
+      ],
+      "id": "099b7d39-531a-48e4-b129-df647772fcf2",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "bt6ZHzPa5P3vIcu3",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "issueKey": "SCRUM-11",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.jiraTool",
+      "typeVersion": 1,
+      "position": [
+        -16,
+        80
+      ],
+      "id": "dbcfab9d-36a7-4669-bf85-947dafd4ab53",
+      "name": "Get an issue in Jira Software",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "47ZN6kxdfLGPAVoR",
+          "name": "Jira SW Cloud account"
+        }
+      },
+      "disabled": true
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get an issue in Jira Software": {
+      "ai_tool": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "f92b66fa-b06b-4697-90a6-b367eb704104",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e7780cbdc6500113e2f3481c52636fb3c6709bd838b0d45eeea5363dab6d2f59"
+  },
+  "id": "Bvbj7nISIsPtWBDV",
+  "tags": []
+}
